@@ -801,12 +801,12 @@ OpenLotsOfThings
 	MOVE.W	D0,$DFF0D8		; clear voice #4 volume
 	MOVE.L	4.W,A6
 	; -------------------------------
-	; set song playback counter & scope pitch delta
+	; set song playback counter delta & scope delta dividend
 	; -------------------------------
 	CMP.B	#60,$0212(A6) 		; 50=PAL, 60=NTSC
 	BEQ.B	.NTSC
 	MOVE.L	#PDELTA_PAL,PlaybackSecsDelta
-	MOVE.L	#PSCOPEDIV_PAL,ScopePitchDividend
+	MOVE.L	#PSCOPEDIV_PAL,ScopeDeltaDividend
 	BRA.B	.L1
 .NTSC	MOVE.W	$DFF004,D0
 	LSR.W	#8,D0
@@ -814,10 +814,10 @@ OpenLotsOfThings
 	CMP.B	#20,D0			; Agnus is ECS or AGA?
 	BLO.B	.L0			; nope
 	MOVE.L	#PDELTA_PAL_ON_NTSC,PlaybackSecsDelta
-	MOVE.L	#PSCOPEDIV_PAL_ON_NTSC,ScopePitchDividend
+	MOVE.L	#PSCOPEDIV_PAL_ON_NTSC,ScopeDeltaDividend
 	BRA.B	.L1
 .L0	MOVE.L	#PDELTA_NTSC,PlaybackSecsDelta
-	MOVE.L	#PSCOPEDIV_NTSC,ScopePitchDividend
+	MOVE.L	#PSCOPEDIV_NTSC,ScopeDeltaDividend
 .L1	; -------------------------------
 	LEA	DOSname(PC),A1		; Open DOS library
 	MOVEQ	#0,D0
@@ -1892,7 +1892,7 @@ DDPCEnd	RTS
 PlaybackSecsFrac	dc.l 0
 PlaybackSecsDelta	dc.l 0
 PlaybackSecs		dc.l 0
-ScopePitchDividend	dc.l 0
+ScopeDeltaDividend	dc.l 0
 
 ;---- Spectrum Analyzer ----
 
@@ -2136,7 +2136,7 @@ FRAC_BITS EQU 6				; max bits for period 113 w/ DIVU.W
 	CMP.W	#113,D1			; min. Paula period in normal video modes
 	BHS.B	ScoOk			; (clamp also needed for DIVU.W)
 	MOVEQ	#113,D1
-ScoOk	MOVE.L	ScopePitchDividend(PC),D2
+ScoOk	MOVE.L	ScopeDeltaDividend(PC),D2
 	DIVU.W	D1,D2
 	MOVEQ	#0,D1
 	MOVE.W	D2,D1
