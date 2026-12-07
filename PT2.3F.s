@@ -1,6 +1,6 @@
 ; ProTracker v2.3F source code
 ; ============================
-;    7th of November, 2026
+;    7th of December, 2026
 ;
 ;    (tab width = 8 spaces)
 ;
@@ -15143,7 +15143,7 @@ DoShowHalfClip
 SamplePosToSampleMark
 	TST.W	SamScrEnable
 	BEQ.W	Return3
-	TST.W	MarkStart(PC)
+	TST.W	MarkStart
 	BEQ.B	.L0
 	BSR.W	InvertRange
 .L0	MOVE.L	SamplePos(PC),D0
