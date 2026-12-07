@@ -1,6 +1,6 @@
                 ProTracker v2.3F 
          =============================
-             7th of November, 2026
+             7th of December, 2026
 
  If you find any bugs, please email me at the email/Discord found on
  the website 16-bits.org.
@@ -19,6 +19,10 @@
  - Olav "8bitbubsy" Sorensen
 
  -- PT2.3F changelog: --
+ 
+ == Update 07.12.2026 ===============================================
+ - Crash-fix for 68000 CPUs when clicking on POS in Edit Op. #3
+ ====================================================================
 
  == Update 07.11.2026 ===============================================
  - Fixed quadrascope timing error/drifting on real NTSC (60Hz)
